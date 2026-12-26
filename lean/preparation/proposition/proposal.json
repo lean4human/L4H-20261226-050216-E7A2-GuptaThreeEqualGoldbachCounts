@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "two odd primes",
+      "id": "unordered",
+      "lean_fragment": "Finset.range (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two odd primes",
+      "id": "prime",
+      "lean_fragment": "3 ≤ p ∧ Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "decompositions of 2k",
+      "id": "complement",
+      "lean_fragment": "Nat.Prime (2 * k - p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of decompositions",
+      "id": "count",
+      "lean_fragment": "oddPairCount (k : ℕ) : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whether there are two consecutive integers > 11",
+      "id": "exists",
+      "lean_fragment": "∃ k : ℕ, 11 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A002375(k) = A002375(k+1)",
+      "id": "equal",
+      "lean_fragment": "oddPairCount k = oddPairCount (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two consecutive integers",
+      "id": "next",
+      "lean_fragment": "oddPairCount (k + 1) = oddPairCount (k + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2dd0861aa66ffee34c6693a7bd0d70167c018f3b",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer needs a single run of three equal counts. A negative answer must rule out every possible later run.",
+      "credit": "Shyam Sunder Gupta posed the question in Can You Find. M. F. Hasler reformulated it using adjacent indices. Both reported finite searches.",
+      "motivation": "The even numbers twenty-two, twenty-four and twenty-six each have three partitions. Can the same phenomenon occur beyond them?",
+      "statement": "For each positive integer $k$, let $G(k)$ be the number of unordered pairs of odd primes $p\\le q$ with $p+q=2k$. Equal primes are allowed.\n\nDo there exist two consecutive indices $k,k+1$, both greater than $11$, at which the count agrees with the next count? Equivalently, is there an integer $k>11$ with\n$$G(k)=G(k+1)=G(k+2)?$$",
+      "title": "Can three consecutive even numbers above twenty six have equal Goldbach counts"
+    },
+    "zh": {
+      "contribution": "肯定的回答只需找到一组三个连续相等的分拆数。否定的回答要排除所有可能的后续起点。",
+      "credit": "Shyam Sunder Gupta 在 Can You Find 中提出问题。M. F. Hasler 将它改写为连续下标问题。两人各自报告了有限范围的搜索结果。",
+      "motivation": "二十二、二十四、二十六各有三种分拆。此后还能出现分拆数相同的三个连续偶数吗？",
+      "statement": "对正整数 $k$，记 $G(k)$ 为满足 $p+q=2k$ 且 $p\\le q$ 的奇素数对的个数。允许两素数相等，交换顺序只计一次。\n\n能否找到两个都大于 $11$ 的连续下标 $k,k+1$，使得每个下标处的分拆数都与下一项相等？也就是说，是否存在整数 $k>11$ 满足\n$$G(k)=G(k+1)=G(k+2)$$",
+      "title": "三个都大于二十六的连续偶数能有相同的哥德巴赫分拆数吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-050216-E7A2-GuptaThreeEqualGoldbachCounts",
+  "review_scope": {
+    "boundary_cases": "Gupta requires the first even number to exceed twenty-six. Hasler also permits starts at twenty-four and twenty-six. Their count triples are three, three, two and three, two, three respectively. Neither is a witness. The run starting at twenty-two is excluded.",
+    "correspondence": {
+      "conclusion": "The counts at that index and the next two indices are equal.",
+      "correspondence": "Count the smaller prime between three and the index inclusive. Its complement is at least as large and odd, and subtraction cannot truncate in this range. Each admissible unordered pair has exactly one such smaller entry. Testing the next index as well requires three equal counts.",
+      "definitions": "Positive integer indices and unordered pairs of odd primes, including pairs of identical primes.",
+      "hypotheses": "An integer index strictly above eleven, with no upper bound.",
+      "reviewer": "site-review-6G8LIVA8VetxcuefnlA3OPMjCqek4qFVpm-gkD2Joio",
+      "scope": "Gupta requires the first even number to exceed twenty-six. Hasler also permits starts at twenty-four and twenty-six. Their count triples are three, three, two and three, two, three respectively. Neither is a witness. The run starting at twenty-two is excluded.",
+      "source_statement": "For each positive integer $k$, let $G(k)$ be the number of unordered pairs of odd primes $p\\le q$ with $p+q=2k$. Equal primes are allowed.\n\nDo there exist two consecutive indices $k,k+1$, both greater than $11$, at which the count agrees with the next count? Equivalently, is there an integer $k>11$ with\n$$G(k)=G(k+1)=G(k+2)?$$"
+    },
+    "dependencies": "Natural primality, finite range, filter, cardinality, comparison and list membership.",
+    "domains": "Positive integer indices and unordered pairs of odd primes, including pairs of identical primes.",
+    "nonvacuity": "At indices eleven, twelve and thirteen the counts are all three. This run ends exactly at the even number twenty-six.",
+    "preparer": "site-publication-2dd0861aa66ffee34c6693a7bd0d70167c018f3b",
+    "reviewer": "site-review-6G8LIVA8VetxcuefnlA3OPMjCqek4qFVpm-gkD2Joio",
+    "source_sha256": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36",
+    "target_digest": "8b63199e1e8224ba96602dbbbcfe379e8580b52f30bc9591cbbd44b1dca2e92f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shyam Sunder Gupta"
+    ],
+    "locator": "M. F. Hasler, OEIS A364166, revision six, lines five through seven, the consecutive indices question and the reference to Gupta.",
+    "path": "README.md",
+    "prior_credit": "Shyam Sunder Gupta posed the question in Can You Find. M. F. Hasler reformulated it using adjacent indices. Both reported finite searches.",
+    "revision": "2dd0861aa66ffee34c6693a7bd0d70167c018f3b",
+    "sha256": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36"
+  },
+  "source_digest": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36",
+  "sources": {
+    "README.md": {
+      "sha256": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Card\n\ndef oddPairCount (k : ℕ) : ℕ :=\n  ((Finset.range (k + 1)).filter fun p =>\n    3 ≤ p ∧ Nat.Prime p ∧ Nat.Prime (2 * k - p)).card\n\ndef wishpool_target_prop : Prop :=\n  ∃ k : ℕ, 11 < k ∧ oddPairCount k = oddPairCount (k + 1) ∧\n    oddPairCount (k + 1) = oddPairCount (k + 2)\n",
+    "state": "preparing",
+    "target_digest": "8b63199e1e8224ba96602dbbbcfe379e8580b52f30bc9591cbbd44b1dca2e92f"
+  },
+  "target_id": "proposition"
+}
