@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index three the partition into two threes is counted by the upper endpoint of the range.",
+      "clause": "unordered",
+      "conclusion": "Distinct orders of the same pair give a single representative. The equal-addend pair is allowed.",
+      "definitions": "The smaller addend is the representative of an unordered pair, whose other addend is determined by subtraction.",
+      "dependencies": "The natural interval from zero through the half, filtered by the lower bound three, equals the pinned definition’s interval.",
+      "hypotheses": "The bound on the first addend guarantees that it does not exceed the complementary addend.",
+      "nonvacuity": "The count at index four includes three and five once, rather than counting both orders.",
+      "quantifiers": "Each potential first addend is tested once in a finite range that includes the half of the target total.",
+      "scope_and_credit": "This matches the unordered odd-prime convention named by Hasler through A002375.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the possibility of two plus two is excluded, giving count zero.",
+      "clause": "prime",
+      "conclusion": "The allowed first entries are exactly the potential smaller odd primes.",
+      "definitions": "The first addend is a natural prime at least three, so the only even prime is excluded.",
+      "dependencies": "The standard Nat.Prime predicate and the lower bound give the intended odd-prime test.",
+      "hypotheses": "A lower bound of three applies before considering the complement.",
+      "nonvacuity": "At index three the prime three is permitted and gives a genuine partition with equal addends.",
+      "quantifiers": "Primality is required for each candidate first addend in the filtered set.",
+      "scope_and_credit": "Line five mentions two odd primes, and the linked A002375 definition spells out the same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the complement of three is three, and at index four its complement is five.",
+      "clause": "complement",
+      "conclusion": "A prime complement in this range is odd and gives the required pair whose sum is twice the index.",
+      "definitions": "The complement is twice the index minus the first prime, interpreted in natural arithmetic.",
+      "dependencies": "The prime test, inclusive upper bound on the first addend and natural subtraction jointly encode the source condition.",
+      "hypotheses": "The first prime is at most half the even total, so subtraction is exact and the complement is at least the first prime.",
+      "nonvacuity": "At index eleven the complements of three, five and eleven produce the three counted pairs.",
+      "quantifiers": "For each surviving first addend, the complement is computed for the same even total.",
+      "scope_and_credit": "This is the decomposition into a sum of two odd primes on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function gives zero for the first two indices and one for the third.",
+      "clause": "count",
+      "conclusion": "The function agrees with the A002375 convention, including zero, equal-addend cases and unorderedness.",
+      "definitions": "It is the cardinality of a filtered finite set of smaller addends, with one addend for each qualifying pair.",
+      "dependencies": "The Lean definition is equivalent to the cited finite interval definition after filtering out smaller naturals.",
+      "hypotheses": "No positivity assumption about the count is needed. The publication restricts the index to positive values.",
+      "nonvacuity": "The independent direct enumeration and the 20000-row companion table agree on the boundary values.",
+      "quantifiers": "The function returns a count separately at each natural index and can then be compared at successive indices.",
+      "scope_and_credit": "A002375 is the count incorporated by Hasler’s membership rule, with comparison data credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra starts twelve and thirteen permitted by Hasler but not Gupta have unequal triples.",
+      "clause": "exists",
+      "conclusion": "One eligible three-count equality supplies a witness for the exact existence question.",
+      "definitions": "Two adjacent members at the starting index and its successor constitute exactly the requested pair.",
+      "dependencies": "The correspondence to Gupta’s even numbers uses twice the index and the two exact boundary exclusions.",
+      "hypotheses": "The lower bound excludes the previously known consecutive indices eleven and twelve.",
+      "nonvacuity": "At the excluded start eleven the counts are three, three and three, so the threshold is consequential.",
+      "quantifiers": "The target asks for a single natural starting index greater than eleven with both equalities.",
+      "scope_and_credit": "Gupta posed the problem on July 12, 2023, and Hasler reported his index formulation in response.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index twelve the first counts are both three, so the second condition must still be checked.",
+      "clause": "equal",
+      "conclusion": "The first equality places the chosen index in the original comparison sequence.",
+      "definitions": "This is precisely the condition for the starting index to be a member of Hasler’s list.",
+      "dependencies": "Neither positivity of all Goldbach counts nor the general Goldbach conjecture is used.",
+      "hypotheses": "The starting index must already be greater than eleven, and this first equality alone is insufficient.",
+      "nonvacuity": "The first equality holds at eleven and associates to the observed earlier triple outside the proposed domain.",
+      "quantifiers": "The first equality is between the count at the single chosen starting index and the next count.",
+      "scope_and_credit": "The formula in line five defines this first equality exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index twelve the second equality fails because the successor’s count is three and the third count is two.",
+      "clause": "next",
+      "conclusion": "Together the two comparisons express equality of all three counts without an additional direction or assumption.",
+      "definitions": "It compares the second and third counts and therefore expresses membership of the immediately following index.",
+      "dependencies": "Transitivity of equality and the original adjacent-membership rule establish the equivalence in both directions.",
+      "hypotheses": "The first equality remains in force, so the two memberships are consecutive and use the same count function.",
+      "nonvacuity": "The counts three, two and three at index thirteen illustrate why agreement of just the first and third is insufficient.",
+      "quantifiers": "The second equality is imposed at the successor of the same existentially chosen index.",
+      "scope_and_credit": "This is the second adjacent-index condition in Hasler’s comment and is why Gupta’s three even numbers give the same question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "790a55e3e401457de0dc5cd0c500cf3920c496570ce011815404669c4fe46e3f",
+  "repository": "lean4human/L4H-20261226-050216-E7A2-GuptaThreeEqualGoldbachCounts",
+  "reviewer_operation": "site-review-6G8LIVA8VetxcuefnlA3OPMjCqek4qFVpm-gkD2Joio",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the same exact unordered count, the lower bound on one existential starting index and both required consecutive equalities. The source and connected question have been compared in both directions after exact checks at the only two starts of different scope.",
+  "source_digest": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36",
+  "target_id": "proposition"
+}
