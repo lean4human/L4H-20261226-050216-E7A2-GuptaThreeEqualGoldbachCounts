@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8b63199e1e8224ba96602dbbbcfe379e8580b52f30bc9591cbbd44b1dca2e92f",
-      "source": {
-        "revision": "2dd0861aa66ffee34c6693a7bd0d70167c018f3b",
-        "path": "README.md",
-        "sha256": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36",
-        "authors": [
-          "Shyam Sunder Gupta"
-        ],
-        "locator": "M. F. Hasler, OEIS A364166, revision six, lines five through seven, the consecutive indices question and the reference to Gupta.",
-        "prior_credit": "Shyam Sunder Gupta posed the question in Can You Find. M. F. Hasler reformulated it using adjacent indices. Both reported finite searches."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $k$, let $G(k)$ be the number of unordered pairs of odd primes $p\\le q$ with $p+q=2k$. Equal primes are allowed.\n\nDo there exist two consecutive indices $k,k+1$, both greater than $11$, at which the count agrees with the next count? Equivalently, is there an integer $k>11$ with\n$$G(k)=G(k+1)=G(k+2)?$$",
@@ -35,7 +23,43 @@
           "title": "三个都大于二十六的连续偶数能有相同的哥德巴赫分拆数吗",
           "value": "肯定的回答只需找到一组三个连续相等的分拆数。否定的回答要排除所有可能的后续起点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Gupta requires the first even number to exceed twenty-six. Hasler also permits starts at twenty-four and twenty-six. Their count triples are three, three, two and three, two, three respectively. Neither is a witness. The run starting at twenty-two is excluded.",
+        "correspondence": {
+          "conclusion": "The counts at that index and the next two indices are equal.",
+          "correspondence": "Count the smaller prime between three and the index inclusive. Its complement is at least as large and odd, and subtraction cannot truncate in this range. Each admissible unordered pair has exactly one such smaller entry. Testing the next index as well requires three equal counts.",
+          "definitions": "Positive integer indices and unordered pairs of odd primes, including pairs of identical primes.",
+          "hypotheses": "An integer index strictly above eleven, with no upper bound.",
+          "reviewer": "site-review-6G8LIVA8VetxcuefnlA3OPMjCqek4qFVpm-gkD2Joio",
+          "scope": "Gupta requires the first even number to exceed twenty-six. Hasler also permits starts at twenty-four and twenty-six. Their count triples are three, three, two and three, two, three respectively. Neither is a witness. The run starting at twenty-two is excluded.",
+          "source_statement": "For each positive integer $k$, let $G(k)$ be the number of unordered pairs of odd primes $p\\le q$ with $p+q=2k$. Equal primes are allowed.\n\nDo there exist two consecutive indices $k,k+1$, both greater than $11$, at which the count agrees with the next count? Equivalently, is there an integer $k>11$ with\n$$G(k)=G(k+1)=G(k+2)?$$"
+        },
+        "dependencies": "Natural primality, finite range, filter, cardinality, comparison and list membership.",
+        "domains": "Positive integer indices and unordered pairs of odd primes, including pairs of identical primes.",
+        "evidence": {
+          "audit_sha256": "565eddd9005e24a155773ea6305160e63455ca1e5f4deb74e920c00f2955153f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "790a55e3e401457de0dc5cd0c500cf3920c496570ce011815404669c4fe46e3f"
+        },
+        "nonvacuity": "At indices eleven, twelve and thirteen the counts are all three. This run ends exactly at the even number twenty-six.",
+        "preparer": "site-publication-2dd0861aa66ffee34c6693a7bd0d70167c018f3b",
+        "reviewer": "site-review-6G8LIVA8VetxcuefnlA3OPMjCqek4qFVpm-gkD2Joio",
+        "source_sha256": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36",
+        "target_digest": "8b63199e1e8224ba96602dbbbcfe379e8580b52f30bc9591cbbd44b1dca2e92f"
+      },
+      "source": {
+        "authors": [
+          "Shyam Sunder Gupta"
+        ],
+        "locator": "M. F. Hasler, OEIS A364166, revision six, lines five through seven, the consecutive indices question and the reference to Gupta.",
+        "path": "README.md",
+        "prior_credit": "Shyam Sunder Gupta posed the question in Can You Find. M. F. Hasler reformulated it using adjacent indices. Both reported finite searches.",
+        "revision": "2dd0861aa66ffee34c6693a7bd0d70167c018f3b",
+        "sha256": "9a9a256c68b9e470250b02743e449d7df7fc521b7adcdbed7434ee3e17ba0c36"
+      },
+      "state": "ready",
+      "target_digest": "8b63199e1e8224ba96602dbbbcfe379e8580b52f30bc9591cbbd44b1dca2e92f"
     }
   }
 }
